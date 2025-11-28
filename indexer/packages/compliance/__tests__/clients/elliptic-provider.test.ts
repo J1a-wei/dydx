@@ -1,4 +1,4 @@
-import axios, { AxiosResponse } from 'axios';
+import axios, { AxiosResponse, InternalAxiosRequestConfig } from 'axios';
 import {
   EllipticPostArgs,
   EllipticProviderClient,
@@ -132,12 +132,16 @@ function getMockResponse(
 ): AxiosResponse {
   // Copied mocked Elliptic response from Elliptic documentation:
   // https://app.elliptic.co/developers/docs#tag/Wallet-Analyses/paths/~1wallet~1synchronous/post
+  const mockConfig = {
+    headers: {},
+  } as InternalAxiosRequestConfig;
+
   return {
     status: 0,
     statusText: '',
     headers: {},
     request: null,
-    config: {},
+    config: mockConfig,
     data: {
       id: 'b7535048-76f8-4f60-bdd3-9d659298f9e7',
       type: 'wallet_exposure',
@@ -295,5 +299,5 @@ function getMockResponse(
         ],
       },
     },
-  };
+  } as AxiosResponse;
 }

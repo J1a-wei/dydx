@@ -30,6 +30,7 @@
     "long": "^5.2.1",
     "big.js": "^6.0.2",
     "lodash": "^4.17.21",
+    "luxon": "^3.5.0",
     "yargs": "^13.3.0",
     "kafkajs": "^2.2.4"
   },
@@ -37,6 +38,9 @@
     "@dydxprotocol-indexer/dev": "workspace:^0.0.1",
     "@types/jest": "^28.1.4",
     "@types/node": "^18.0.3",
+    "@types/big.js": "^6.1.5",
+    "@types/lodash": "^4.14.182",
+    "@types/luxon": "^3.3.3",
     "jest": "^28.1.2",
     "ts-node": "^10.8.2",
     "tsconfig-paths": "^4.0.0",

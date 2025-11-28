@@ -25,16 +25,18 @@
  */
 
 import { Big } from 'big.js';
-import { BigNumber } from 'bignumber.js';
+import { BigNumber as BigNumberJs } from 'bignumber.js';
 import _ from 'lodash';
 
 import { ConfigError } from './errors';
-import {
+import { NodeEnv } from './types';
+import type {
   Bigable,
   BigIntable,
   BigNumberable,
-  NodeEnv,
 } from './types';
+
+type ConfigBigNumber = import('./types').BigNumber;
 
 // A parse function takes the name of an environment variable as an argument,
 // e.g. 'NODE_ENV', and parses and returns that variable from `process.env`.
@@ -178,19 +180,19 @@ export function parseBigInt(options?: ParseOptions<BigIntable | null>): ParseFn<
   };
 }
 
-export function parseBN(): ParseFn<BigNumber>;
-export function parseBN(options: ParseOptions<BigNumberable>): ParseFn<BigNumber>;
-export function parseBN(options: ParseOptions<null>): ParseFn<BigNumber | null>;
-export function parseBN(options?: ParseOptions<BigNumberable | null>): ParseFn<BigNumber | null> {
+export function parseBN(): ParseFn<ConfigBigNumber>;
+export function parseBN(options: ParseOptions<BigNumberable>): ParseFn<ConfigBigNumber>;
+export function parseBN(options: ParseOptions<null>): ParseFn<ConfigBigNumber | null>;
+export function parseBN(options?: ParseOptions<BigNumberable | null>): ParseFn<ConfigBigNumber | null> {
   return (varName: string) => {
     const rawValue = process.env[varName];
     if (!rawValue) {
       if (defaultIsValid(options)) {
-        return options.default === null ? null : new BigNumber(options.default);
+        return options.default === null ? null : new BigNumberJs(options.default);
       }
       throw new ConfigError(`Missing required env var '${varName}' (BigNumber)`);
     }
-    const value = new BigNumber(rawValue);
+    const value = new BigNumberJs(rawValue);
     if (value.isNaN()) {
       throw new ConfigError(`Invalid BigNumber for env var '${varName}'`);
     }

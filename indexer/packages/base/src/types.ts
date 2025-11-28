@@ -1,5 +1,7 @@
 import { Big } from 'big.js';
-import { BigNumber } from 'bignumber.js';
+import { BigNumber as BigNumberJs } from 'bignumber.js';
+
+export type BigNumber = InstanceType<typeof BigNumberJs>;
 
 export type BigNumberable = BigNumber | string | number;
 
